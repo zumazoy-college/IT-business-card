@@ -1,0 +1,231 @@
+:root {
+    --bg-color: #1a1a1a;
+    --text-color: #e0e0e0;
+    --header-color: #845cb4;
+    --header-text: #f5f5f5;
+    --card-color: #2d2d2d;
+    --footer-color: #4a148c;
+    --footer-text: #f5f5f5;
+    --button-color: #6a46a7;
+    --button-hover: #7753be;
+    --feature-bg: #311b92;
+    --feature-hover: #5c5a61;
+}
+
+.light-theme {
+    --bg-color: #f0f0f0;
+    --text-color: #333;
+    --header-color: #6a1b9a;
+    --header-text: white;
+    --card-color: white;
+    --footer-color: #6a1b9a;
+    --footer-text: white;
+    --button-color: #9c4dcc;
+    --button-hover: #7b1fa2;
+    --feature-bg: #f5e6ff;
+    --feature-hover: rgba(0, 0, 0, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.4s, color 0.1s;
+}
+
+body {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+header {
+    background-color: var(--header-color);
+    color: var(--header-text);
+    text-align: center;
+    padding: 2rem;
+    box-shadow: 0 4px 12px rgba(255, 8, 8, 0.384);
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    animation: fadeIn 1s;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.5rem 1rem;
+    background-color: var(--button-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.theme-toggle:hover {
+    background-color: var(--button-hover);
+    transform: translateY(-2px);
+    transition: transform 0.2s;
+}
+
+main {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.ghost-card {
+    background-color: var(--card-color);
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(255, 8, 8, 0.384);
+    overflow: hidden;
+    margin-bottom: 2rem;
+    animation: slideUp 0.8s ease-out;
+}
+
+.ghost-image {
+    height: 300px;
+    background: linear-gradient(135deg, #9c27b0, #673ab7);
+    position: relative;
+    overflow: hidden;
+}
+
+.ghost-image::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+    animation: shimmer 8s infinite linear;
+}
+
+.ghost-image::after {
+    content: "Морой";
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    font-size: 3rem;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.2);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.ghost-info {
+    padding: 2rem;
+}
+
+.ghost-description {
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.features-title {
+    margin-bottom: 1rem;
+    color: var(--header-color);
+    font-size: 1.3rem;
+    border-bottom: 2px solid var(--header-color);
+    padding-bottom: 0.5rem;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.feature {
+    background-color: var(--feature-bg);
+    padding: 1rem;
+    border-radius: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px var(--feature-hover);
+}
+
+.feature h3 {
+    color: var(--header-color);
+    margin-bottom: 0.5rem;
+}
+
+footer {
+    background-color: var(--footer-color);
+    color: var(--footer-text);
+    text-align: center;
+    padding: 2rem;
+    font-size: 1.1rem;
+}
+
+.interaction {
+    margin-top: 1rem;
+}
+
+.interaction-btn {
+    background-color: var(--button-color);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 0 0.5rem;
+    transition: all 0.3s;
+}
+
+.interaction-btn:hover {
+    background-color: var(--button-hover);
+    transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { 
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shimmer {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes flicker {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+.hidden {
+    display: none;
+}
+
+.response {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    animation: fadeIn 0.5s ease-in;
+}
